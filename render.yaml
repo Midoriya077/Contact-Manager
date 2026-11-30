@@ -1,0 +1,21 @@
+# Render Blueprint: creates the backend web service. Frontend goes on Vercel, database on MongoDB Atlas.
+services:
+  - type: web
+    name: musubi-crm-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false            # paste your MongoDB Atlas connection string in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true    # Render creates a long random secret for you
+      - key: CLIENT_ORIGIN
+        sync: false            # your Vercel address, e.g. https://musubi-crm.vercel.app
+      - key: CLOUDINARY_URL
+        sync: false            # optional, for photo uploads
